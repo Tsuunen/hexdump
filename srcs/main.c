@@ -1,7 +1,7 @@
 #include <stdlib.h>
-#include <stdio.h>
+#include "../includes/hexdump.h"
 
-int	separate_params_and_args(int argc, char **argv, char **params, char **args);
+void	separate_params_and_args(int argc, char **argv, char **params, char **args);
 
 int	main(int argc, char **argv)
 {
@@ -13,16 +13,6 @@ int	main(int argc, char **argv)
 	if (!params || !args)
 		return (1);
 	separate_params_and_args(argc - 1, argv + 1, params, args);
-	while (*params)
-	{
-		printf("%s, ", *params);
-		params++;
-	}
-	printf("\n");
-	while (*args)
-	{
-		printf("%s, ", *args);
-		args++;
-	}
+	hexdump(args);
 	return (0);
 }

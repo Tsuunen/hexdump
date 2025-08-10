@@ -1,4 +1,4 @@
-int	separate_params_and_args(int argc, char **argv, char **params, char **args)
+void	separate_params_and_args(int argc, char **argv, char **params, char **args)
 {
 	int	i;
 	int	i_params;
@@ -23,5 +23,4 @@ int	separate_params_and_args(int argc, char **argv, char **params, char **args)
 	}
 	params[i_params] = 0;
 	args[i_args] = 0;
-	return (0);
 }
